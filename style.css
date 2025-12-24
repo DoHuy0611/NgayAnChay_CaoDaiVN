@@ -1,0 +1,1068 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+    color: #1a1a1a;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e1f5fe;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, 
+        #00c853, 
+        #64dd17, 
+        #aeea00, 
+        #ffd600, 
+        #ffab00, 
+        #ff6d00);
+    z-index: 1;
+}
+
+/* ===== HEADER ===== */
+h1 {
+    text-align: center;
+    color: #1b5e20;
+    margin-bottom: 20px;
+    font-size: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #4caf50, transparent);
+    border-radius: 2px;
+}
+
+h1 i {
+    color: #4caf50;
+    font-size: 2.5rem;
+    background: #e8f5e9;
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+}
+
+.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    background: #f8fdf8;
+    border-radius: 16px;
+    border: 1px solid #e8f5e9;
+    line-height: 1.8;
+}
+
+/* ===== RESULT BOX ===== */
+.result-container {
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: white;
+}
+
+.result-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+    z-index: 1;
+}
+
+.result-container.chay {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-color: #4caf50;
+}
+
+.result-container.man {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    border-color: #f44336;
+}
+
+.result-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.result-content .icon {
+    font-size: 3rem;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.chay .icon {
+    color: #1b5e20;
+    background: white;
+    border: 3px solid #4caf50;
+}
+
+.man .icon {
+    color: #c62828;
+    background: white;
+    border: 3px solid #f44336;
+}
+
+#result-text {
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 15px 25px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.chay #result-text {
+    color: #1b5e20;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.man #result-text {
+    color: #b71c1c;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.info-item {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fdf8 100%);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    border: 1px solid #e8f5e9;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(to bottom, #4caf50, #81c784);
+}
+
+.info-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+        0 15px 30px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.info-label {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-label::before {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+}
+
+.info-item:nth-child(1) .info-label::before {
+    content: '\f133';
+    color: #4caf50;
+}
+
+.info-item:nth-child(2) .info-label::before {
+    content: '\f073';
+    color: #2196f3;
+}
+
+.info-item:nth-child(3) .info-label::before {
+    content: '\f073';
+    color: #ff9800;
+}
+
+.info-value {
+    font-size: 1.8rem;
+    color: #333;
+    font-weight: 700;
+    text-align: right;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== MONTH SELECTOR ===== */
+.month-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8fdf8 0%, #e8f5e9 100%);
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    border: 1px solid #c8e6c9;
+}
+
+.nav-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.nav-btn:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.month-year-display {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1b5e20;
+    background: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    min-width: 250px;
+    text-align: center;
+    border: 2px solid #4caf50;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.today-btn {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(33, 150, 243, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.today-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: 0.5s;
+}
+
+.today-btn:hover {
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+}
+
+.today-btn:hover::before {
+    left: 100%;
+}
+
+/* ===== CALENDAR SECTION ===== */
+.calendar-section {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    padding: 30px;
+    border-radius: 24px;
+    margin-bottom: 50px;
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 2px solid #90caf9;
+    position: relative;
+    overflow: hidden;
+}
+
+.calendar-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #2196f3, #42a5f5, #64b5f6);
+    z-index: 1;
+}
+
+.calendar-title {
+    text-align: center;
+    color: #1565c0;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+    background: linear-gradient(135deg, #0d47a1, #42a5f5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.calendar-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #2196f3, transparent);
+    border-radius: 3px;
+}
+
+/* ===== WEEKDAYS ===== */
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+    color: white;
+    font-weight: 700;
+    padding: 18px 0;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 
+        0 6px 18px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 1.1rem;
+}
+
+.weekday {
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.weekday:first-child {
+    color: #ffeb3b;
+    font-weight: 800;
+}
+
+/* ===== CALENDAR GRID ===== */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    border: 2px solid #e3f2fd;
+    color: #333;
+    font-size: 1.2rem;
+    position: relative;
+    box-shadow: 
+        0 4px 10px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+}
+
+.calendar-day::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #bbdefb;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.calendar-day:hover {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 
+        0 12px 25px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-color: #90caf9;
+    z-index: 10;
+}
+
+.calendar-day:hover::before {
+    opacity: 1;
+}
+
+/* Ngày Chủ Nhật (màu đỏ) */
+.calendar-day.sunday,
+.calendar-day:first-child,
+.calendar-day:nth-child(7n+1) {
+    color: #f44336;
+    font-weight: 800;
+    border-color: #ffcdd2;
+    background: linear-gradient(135deg, #fff, #ffebee);
+}
+
+.calendar-day.sunday:hover,
+.calendar-day:first-child:hover,
+.calendar-day:nth-child(7n+1):hover {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    border-color: #f44336;
+}
+
+/* Chỉ hiển thị chữ CN cho ngày đầu tiên trong dòng */
+.calendar-day:first-child::after,
+.calendar-day:nth-child(7n+1)::after {
+    content: 'CN';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.7rem;
+    color: #f44336;
+    font-weight: 800;
+    background: rgba(244, 67, 54, 0.1);
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* Ngày chay (Pastel xanh lá) */
+.calendar-day.chay-day {
+    background: linear-gradient(135deg, #d9f8e5 0%, #baf4cf 100%);
+    color: #4b6b50 !important; /* xanh rêu nhạt, hợp pastel */
+    font-weight: 800;
+    border: 2px solid #8fd8a8; /* pastel green border */
+    box-shadow: 
+        0 4px 12px rgba(150, 220, 170, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: 0.25s ease;
+}
+
+.calendar-day.chay-day:hover {
+    background: linear-gradient(135deg, #b2f2bb 0%, #8ce99a 100%);
+    box-shadow: 
+        0 10px 22px rgba(130, 210, 150, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    border-color: #7ad89f;
+}
+
+.calendar-day.chay-day .lunar-day {
+    color: rgba(60, 90, 70, 0.9) !important; /* xanh đậm dịu */
+}
+
+
+/* Hôm nay (màu cam pastel) */
+.calendar-day.today {
+    background: linear-gradient(135deg, #ffe5c2 0%, #ffd1a4 100%);
+    color: #7a4e2b !important; /* nâu cam nhạt, hợp pastel */
+    font-weight: 800;
+    border: 3px solid #ffb88a; /* pastel orange border */
+    box-shadow: 
+        0 0 15px rgba(255, 200, 150, 0.55),
+        0 6px 15px rgba(0, 0, 0, 0.15);
+    transform: scale(1.08);
+    z-index: 5;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.calendar-day.today::after {
+    content: 'HÔM NAY';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    color: #7a4e2b;
+    font-weight: 700;
+    background: rgba(255, 215, 170, 0.9);
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.calendar-day.today:hover {
+    transform: scale(1.12) translateY(-5px);
+    background: linear-gradient(135deg, #ffd8b3 0%, #ffc499 100%);
+    box-shadow: 
+        0 0 25px rgba(255, 195, 150, 0.65),
+        0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.calendar-day.today .lunar-day {
+    color: rgba(120, 80, 50, 0.9) !important;
+}
+
+
+/* Ngày âm lịch */
+/* Ngày âm lịch (mặc định – pastel xám nhẹ) */
+.lunar-day {
+    font-size: 0.75rem;
+    color: #5f5f5f;
+    margin-top: 4px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.75); /* trắng pha pastel */
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 24px;
+    text-align: center;
+    backdrop-filter: blur(2px); /* làm mềm pastel */
+}
+
+
+.calendar-day.chay-day .lunar-day {
+    background: rgba(180, 240, 200, 0.6); /* xanh lá pastel nhạt */
+    color: #3e5f48 !important; /* xanh rêu pastel */
+}
+
+.calendar-day.today .lunar-day {
+    background: rgba(255, 210, 170, 0.6); /* cam đào pastel */
+    color: #7a4e2b !important; /* nâu cam pastel đậm */
+}
+
+
+/* Ô trống – pastel nhẹ */
+.calendar-day.empty {
+    background: rgba(224, 224, 224, 0.3); /* nền pastel nhẹ */
+    border: 2px dashed rgba(200, 200, 200, 0.5); /* viền pastel nhạt */
+    box-shadow: none;
+    cursor: default;
+    transition: 0.25s ease;
+}
+
+.calendar-day.empty:hover {
+    background: rgba(224, 224, 224, 0.4); /* hover nhẹ hơn */
+    border-color: rgba(180, 180, 180, 0.5); /* viền hover pastel */
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===== LEGEND ===== */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    flex-wrap: wrap;
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid #e0e0e0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: #444;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.legend-item:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.legend-color {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    box-shadow: 
+        0 3px 8px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    border: 2px solid;
+}
+
+.legend-chay {
+    background: linear-gradient(135deg, #66bb6a 0%, #388e3c 100%);
+    border-color: #1b5e20;
+}
+
+.legend-today {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    border-color: #ff5722;
+}
+
+.legend-sunday {
+    width: 32px;
+    height: 32px;
+    background: white;
+    border: 2px solid #f44336;
+    color: #f44336;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 8px rgba(244, 67, 54, 0.2);
+}
+
+/* ===== YEAR VIEW ===== */
+.year-view-section {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 3px dashed #bbdefb;
+}
+
+.year-view-title {
+    text-align: center;
+    color: #1565c0;
+    margin-bottom: 35px;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #0d47a1, #42a5f5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.year-view-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #2196f3, transparent);
+    border-radius: 3px;
+}
+
+.year-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.year-month {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fdf8 100%);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s ease;
+    border: 2px solid #e8f5e9;
+    position: relative;
+    overflow: hidden;
+}
+
+.year-month::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(to bottom, #4caf50, #81c784);
+}
+
+.year-month:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.year-month-title {
+    text-align: center;
+    color: #1b5e20;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8f5e9;
+    position: relative;
+}
+
+.year-month-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: #4caf50;
+    border-radius: 2px;
+}
+
+.year-month-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    text-align: center;
+    color: #666;
+    font-weight: 600;
+    padding: 8px 0;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.year-month-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.year-month-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    transition: all 0.2s ease;
+}
+
+.year-month-day:hover {
+    background: #e3f2fd;
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+.year-month-day.chay-day {
+    background: linear-gradient(135deg, #a5d6a7 0%, #66bb6a 100%);
+    color: #1b5e20;
+    border: 1px solid #4caf50;
+    font-weight: 700;
+}
+
+.year-month-day.today {
+    background: linear-gradient(135deg, #ffcc80 0%, #ffb74d 100%);
+    color: #e65100;
+    border: 2px solid #ff9800;
+    font-weight: 700;
+}
+
+.year-month-day.empty {
+    background: transparent;
+    border: none;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    color: #666;
+    font-size: 1rem;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8fdf8 0%, #e8f5e9 100%);
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    border: 1px solid #c8e6c9;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4caf50, #81c784, #a5d6a7);
+}
+
+footer p {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+    .container {
+        padding: 30px;
+    }
+    
+    h1 {
+        font-size: 2.3rem;
+    }
+    
+    .year-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        border-radius: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .month-selector {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .month-year-display {
+        order: -1;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .year-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-box {
+        grid-template-columns: 1fr;
+    }
+    
+    .weekdays {
+        font-size: 0.9rem;
+        padding: 15px 0;
+    }
+    
+    .calendar {
+        padding: 15px;
+        gap: 8px;
+    }
+    
+    .calendar-day {
+        font-size: 1rem;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+    }
+    
+    .description {
+        font-size: 1rem;
+        padding: 15px;
+    }
+    
+    #result-text {
+        font-size: 1.4rem;
+    }
+    
+    .legend {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .calendar-day {
+        font-size: 0.9rem;
+    }
+    
+    .lunar-day {
+        font-size: 0.65rem;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.calendar-day {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.year-month {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #4caf50, #388e3c);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #388e3c, #2e7d32);
+}
+
+
+/* THÊM ĐOẠN NÀY VÀO CUỐI FILE style.css */
+.info-label {
+    white-space: nowrap !important;
+    min-width: 120px;
+    display: inline-block;
+}
+
+.info-item {
+    word-break: keep-all;
+    overflow: visible;
+
+}
